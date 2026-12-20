@@ -10,6 +10,4 @@ Fastest log secret redactor for the make.fun bounty "Fastest Log Secret Redactor
 
 The trick: every character the three patterns name is ASCII and no match contains non-ASCII, so the file is processed as latin1 (one byte = one char) instead of UTF-8. That skips UTF-8 decode/encode entirely, maps bytes 1:1 (accents, emoji and CR LF pass through byte-for-byte), and lets V8's regex engine do three whole-text `replace` passes — measured ~16% faster than the same program reading UTF-8 on the kit's 1.8 MB practice log (median 74 ms vs 90 ms in-process), byte-exact on all four public examples.
 
-![results](screenshots/results.png)
-
 MIT licensed.
